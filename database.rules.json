@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','device'])",
+        "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "at": { ".validate": "newData.isNumber()" },
+        "device": {
+          "$k": { ".validate": "newData.isString() && newData.val().length <= 60" }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+    "passes": {
+      "$code": {
+        ".read": "auth != null && data.val() === auth.uid",
+        ".write": "auth != null && data.val() === 'free' && newData.val() === auth.uid"
+      }
+    },
+    "ids": {
+      "$id": {
+        ".write": "auth != null && $id.matches(/^[A-Z0-9]{6}$/) && newData.val() === auth.uid && (!data.exists() || data.val() === auth.uid)"
+      }
+    },
+    "ch": {
+      "$c": {
+        ".read": "auth != null && $c.matches(/^(id|p)-[a-z0-9]{6}$/)",
+        "$slot": {
+          "$who": {
+            ".write": "auth != null && $c.matches(/^(id|p)-[a-z0-9]{6}$/) && $slot.matches(/^(s|z|m|e|v|c|d|k|call|bye)(~[0-3])?$/) && root.child('ids').child($who).val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length < 8000"
+          }
+        }
+      }
+    }
+  }
+}

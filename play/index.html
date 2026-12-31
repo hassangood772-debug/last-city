@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last City</title>
+<meta name="description" content="Last City: an open-world zombie game set in Haven Bay, Redgate, Northcrest and Stonemere.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#0b1113;color:#f5f2ea;font:16px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,6vw,80px);box-sizing:border-box;background:linear-gradient(0deg,#0b1113 4%,#0b1113cc 34%,#0b111300 72%),url(poster.jpg) center/cover}
+h1{margin:0;font-size:clamp(34px,7vw,64px);line-height:1.05}
+p{margin:.4em 0;max-width:60ch}
+#track{height:8px;max-width:560px;background:#ffffff2e;border-radius:4px;overflow:hidden;margin:14px 0 6px}
+#fill{height:100%;width:0;background:#f0922e}
+#msg{font-variant-numeric:tabular-nums}
+#load[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<div id="load">
+<h1>Last City</h1>
+<p>W A S D to walk and turn, Enter to get in, K to lock on, L to fire, P for the phone.</p>
+<div id="track"><div id="fill"></div></div>
+<div id="msg" role="status">Downloading the game</div>
+</div>
+<script src="../config.js"></script>
+<script src="../account.js"></script>
+<script src="net.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+// name used by the engine -> file, transfer size, type
+const FILES = {
+  'engine.wasm': { url: 'engine.wasm.gz', size: 9397427, type: 'application/wasm', gzip: true },
+  'game.pck': { url: ['game.pck', 'game2.pck'], size: 57034512, type: 'application/octet-stream' }
+};
+const BIG = 'https://raw.githubusercontent.com/hassangood772-debug/last-city/site/play/';
+const total = Object.values(FILES).reduce((a, f) => a + f.size, 0);
+let got = 0;
+const fail = t => { $('msg').textContent = t; $('track').style.display = 'none'; };
+
+async function get(f) {
+  const parts = [];
+  for (const url of [f.url].flat()) {
+    // the big files come from GitHub: the free Firebase plan hands out only 360 MB a day
+    let r = await fetch0(BIG + url).catch(() => null);
+    if (!r || !r.ok) r = await fetch0(url);
+    if (!r.ok) throw new Error('download ' + r.status);
+    const rd = r.body.getReader();
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      $('fill').style.width = Math.min(100, got / total * 100) + '%';
+      $('msg').textContent = `Downloading: ${(got / 1e6).toFixed(0)} / ${(total / 1e6).toFixed(0)} MB`;
+    }
+  }
+  const blob = new Blob(parts);
+  const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+  // some hosts unpack .gz on the way, so look at the bytes instead of trusting the name
+  const packed = f.gzip && head[0] === 0x1f && head[1] === 0x8b;
+  return packed ? new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : blob.arrayBuffer();
+}
+const fetch0 = window.fetch.bind(window);
+window.fetch = (u, o) => {
+  const f = FILES[String(u.url || u).split('/').pop()];
+  if (!f) return fetch0(u, o);
+  f.data = f.data || get(f);
+  return f.data.then(b => new Response(b, { headers: { 'Content-Type': f.type } }));
+};
+
+// drawing more than 1.25 dots per point costs a lot on small laptops and phones and shows little
+const dots = window.devicePixelRatio || 1, phone = /Android|iPhone|iPad/i.test(navigator.userAgent);
+try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.min(dots, phone ? 1.6 : 1.25) }); } catch { }
+const gl = document.createElement('canvas').getContext('webgl2');
+if (!gl) fail('WebGL 2 is off in this browser. Use a current Chrome or Edge and switch on "graphics acceleration" in its settings.');
+else {
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  const engine = new Engine({
+    args: [], canvas: $('canvas'), canvasResizePolicy: 2, executable: 'engine', mainPack: 'game.pck',
+    fileSizes: { 'engine.wasm': 37695054, 'game.pck': 57034512 }, focusCanvas: true, experimentalVK: true, gdextensionLibs: [],
+    onPrint: (...a) => { console.log(...a); }, onPrintError: (...a) => console.error(...a)
+  });
+  Promise.all(Object.values(FILES).map(f => f.data = f.data || get(f)))
+    .then(() => { $('msg').textContent = 'Starting. The first time can take a minute.'; return engine.startGame(); })
+    .then(() => { $('load').hidden = true; $('canvas').focus(); })
+    .catch(e => { console.error(e); fail('The game did not start: ' + (e && e.message || e)); });
+}
+$('canvas').addEventListener('contextmenu', e => e.preventDefault());
+$('canvas').addEventListener('webglcontextlost', () => { $('load').hidden = false; fail('Out of graphics memory. Close other tabs and reload the page.'); });
+}
+</script>
+</body>
+</html>

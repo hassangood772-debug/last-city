@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last City: Zombie Apocalypse</title>
+<meta name="description" content="A free open-world zombie game set in Haven Bay, Redgate, Northcrest and Stonemere. Play alone or with two friends on PC and Android.">
+<meta property="og:title" content="Last City: Zombie Apocalypse">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top" data-name>Last City</a>
+  <nav>
+    <a href="#small">Small PC</a>
+    <a href="#files">Downloads</a>
+    <a href="#missions">Missions</a>
+    <a href="#controls">Controls</a>
+    <button id="who" class="plain" type="button">Sign in</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="road">
+  <img src="img/hero.jpg" alt="A player fires at a giant zombie on a street in Northcrest" width="1280" height="720">
+  <div class="gantry">
+    <h1><span data-name>Last City</span></h1>
+    <p class="lead">Four cities were on this road. Three have fallen to the dead. Yours is the last one.</p>
+    <ul class="board" aria-label="State of the four cities">
+      <li><b>Haven Bay</b><span>standing</span></li>
+      <li class="gone"><b>Redgate</b><span>fallen</span></li>
+      <li class="gone"><b>Northcrest</b><span>fallen</span></li>
+      <li class="gone"><b>Stonemere</b><span>fallen</span></li>
+    </ul>
+    <a class="exit" href="#get">Get the game, free</a>
+  </div>
+</section>
+
+<section id="get" class="check" aria-labelledby="gh">
+  <div class="intro">
+    <h2 id="gh">Get the version made for your device</h2>
+    <p>Tell us what you play on. A strong PC gets the full graphics, a light laptop or phone gets a build that stays smooth.</p>
+  </div>
+  <div class="desk" id="desk" aria-live="polite"></div>
+</section>
+
+<section id="small" class="small" aria-labelledby="sh">
+  <h2 id="sh">Small laptop or phone? Two versions made for it</h2>
+  <p>Both have the same four cities, missions, vehicles, weapons and online play. Only the graphics differ. Take the one whose picture you like.</p>
+  <div class="pair">
+    <article>
+      <img loading="lazy" src="img/classic.jpg" alt="Classic: pastel houses, palms and a red sports car in clean, simple graphics" width="960" height="540">
+      <img loading="lazy" src="img/classic2.jpg" alt="Classic: Mission HQ by the sea under a pink evening sky" width="960" height="540">
+      <h3>Classic</h3>
+      <p><b>The smoothest.</b> Simple shapes and clean colours, like the open-world games of twenty years ago. Everything is easy to see. It draws about half the triangles of Light.</p>
+      <p>For Core m3, Celeron, Pentium and old Core i3 laptops with Intel HD graphics, 4 GB of memory or more, and for phones with 3 or 4 GB.</p>
+      <p class="keys"><span data-get="classic">Windows</span> <span data-get="androidClassic">Android</span></p>
+    </article>
+    <article>
+      <img loading="lazy" src="img/light.jpg" alt="Light: the same street with brick walls, a leafy tree and worn asphalt" width="960" height="540">
+      <img loading="lazy" src="img/light2.jpg" alt="Light: Mission HQ by the sea under an evening sky" width="960" height="540">
+      <h3>Light</h3>
+      <p><b>More detail.</b> Worn asphalt, brick walls, leafy trees and shinier cars, with the heavy effects left out. It lowers its sharpness when the frame rate drops.</p>
+      <p>For Core i3 and newer laptops with Intel HD or UHD graphics, 8 GB of memory, and for phones with 4 GB or more.</p>
+      <p class="keys"><span data-get="low">Windows</span> <span data-get="androidLite">Android</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="files" class="two">
+  <h2>Every version</h2>
+  <div class="files" id="list"></div>
+</section>
+
+<section class="cities" aria-label="The four cities">
+  <figure><img loading="lazy" src="img/karachi.jpg" alt="A street in Haven Bay in the evening sun"><figcaption><b>Haven Bay</b> People still live here. Missions start at the sea front.</figcaption></figure>
+  <figure><img loading="lazy" src="img/lahore.jpg" alt="The old gate in Redgate"><figcaption><b>Redgate</b> Four artifacts lie between the market and the old gate.</figcaption></figure>
+  <figure><img loading="lazy" src="img/islamabad.jpg" alt="Ruins in the middle of Northcrest"><figcaption><b>Northcrest</b> The centre is rubble. Giants walk the avenue.</figcaption></figure>
+  <figure><img loading="lazy" src="img/peshawar.jpg" alt="Brick houses in Stonemere"><figcaption><b>Stonemere</b> Narrow brick streets below the mountains.</figcaption></figure>
+</section>
+
+<section class="film" aria-label="Film of the game">
+  <video controls preload="none" playsinline poster="img/film.jpg" width="1280" height="720"><source src="film.mp4" type="video/mp4"></video>
+</section>
+
+<section class="two">
+  <h2>Fight and drive for real</h2>
+  <div>
+    <p>A zombie takes several hits. It staggers, bleeds, loses an arm or a leg, and crawls on before it falls. Run backwards and shoot at the same time.</p>
+    <p>Cars climb kerbs, tear off open doors, and send bins, cones and hydrants flying. Motorbikes lean into the bend.</p>
+    <p>On a thin laptop the game draws a lighter picture by itself, so it stays smooth. Gamepads work: just plug one in.</p>
+  </div>
+</section>
+<section class="cities new" aria-label="New in this version">
+  <figure><img loading="lazy" src="img/n0.jpg" alt="Neon signs mirrored in a wet street at night"><figcaption><b>Rain at night</b> The street mirrors the signs.</figcaption></figure>
+  <figure><img loading="lazy" src="img/n1.jpg" alt="Three rockets going off against a hill of rock"><figcaption><b>Bigger blasts</b> Fire, dust and flying rock.</figcaption></figure>
+  <figure><img loading="lazy" src="img/n2.jpg" alt="A hill of sandstone with deep holes blown into it"><figcaption><b>Blast Rock</b> Blow holes in it. Windows High, Medium and Linux.</figcaption></figure>
+  <figure><img loading="lazy" src="img/drift.jpg" alt="An orange coupe drifting on the runway"><figcaption><b>Drift</b> Handbrake, wheel, throttle.</figcaption></figure>
+</section>
+
+<section id="season" class="two">
+  <h2>Four seasons, by themselves</h2>
+  <div>
+    <p>Blossom in spring, dry roads in summer, falling leaves in autumn, snow in winter. Each lasts a few minutes and brings its own weather. Snow makes the road slippery.</p>
+  </div>
+</section>
+<section class="cities new" aria-label="The four seasons">
+  <figure><img loading="lazy" src="img/s0.jpg" alt="Pink blossom and fresh grass on the hills"><figcaption><b>Spring</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/s1.jpg" alt="Green trees and dry grass"><figcaption><b>Summer</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/s2.jpg" alt="Orange and red trees"><figcaption><b>Autumn</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/s3.jpg" alt="Snow on the trees and the road"><figcaption><b>Winter</b></figcaption></figure>
+</section>
+
+<section class="two">
+  <h2>Things to drive</h2>
+  <div>
+    <p>Thirty-three of them. Saloon, hatchback, SUV, estate, pickup, muscle car, roadster, supercar, limousine, taxi, police car, van and ambulance. Fire engine, tow truck, garbage truck, water tanker, cement mixer, school bus and city bus. Monster truck, racing car, tractor, jeep, trike, motorbike, scooter and bicycle. Helicopter, plane, boat, speedboat and yacht.</p>
+    <p>Pull the handbrake with <kbd>Space</kbd>, keep the throttle down, and the car drifts for as long as you hold the wheel over.</p>
+  </div>
+</section>
+
+<section class="cities new" aria-label="Places to go">
+  <figure><img loading="lazy" src="img/bus.jpg" alt="Sitting inside the City Bus, looking down the aisle"><figcaption><b>Ride the bus</b> Walk in, take a seat, or take the wheel.</figcaption></figure>
+  <figure><img loading="lazy" src="img/yacht.jpg" alt="Standing at the helm in the cabin of the yacht"><figcaption><b>Take the yacht</b> Walk the deck and the cabin, then sail round the island.</figcaption></figure>
+  <figure><img loading="lazy" src="img/speedboat.jpg" alt="A speedboat on the open sea near the lighthouse"><figcaption><b>Speedboats</b> One waits on every coast.</figcaption></figure>
+  <figure><img loading="lazy" src="img/shop.jpg" alt="Buying food at the counter of a corner shop"><figcaption><b>Corner shops</b> Nineteen of them. Food gives you full health.</figcaption></figure>
+</section>
+
+<section id="missions" class="two">
+  <h2>Four missions</h2>
+  <dl>
+    <div><dt>Zombie Apocalypse</dt><dd>Find 16 artifacts, four in each city. Take the boat, kill three sharks, and break the curse on the island. The small zombies become people again. The giants have to be hunted.</dd></div>
+    <div><dt>Save the City</dt><dd>Five waves attack one city. Hold it.</dd></div>
+    <div><dt>Giant Hunt</dt><dd>Eight giants, two in every city.</dd></div>
+    <div><dt>Survivors</dt><dd>Eight people are trapped in the fallen cities. Reach them alive.</dd></div>
+  </dl>
+</section>
+
+<section class="two">
+  <h2>Alone, or up to three</h2>
+  <div>
+    <p>Every player has a UUID of six letters and digits. In the game open Settings, press Invite, and type your friend's UUID. They press Accept, and you stand next to each other.</p>
+    <p>Choose Friendly to fight the dead as one team, or Versus to fight each other. Voice and chat work in both.</p>
+  </div>
+</section>
+
+<section id="controls" class="two">
+  <h2>Controls on a keyboard</h2>
+  <table>
+    <tr><th scope="row"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></th><td>Walk, or steer</td></tr>
+    <tr><th scope="row"><kbd>Shift</kbd> <kbd>Space</kbd></th><td>Run, jump and climb</td></tr>
+    <tr><th scope="row"><kbd>Enter</kbd></th><td>Get in, board, sit down, buy</td></tr>
+    <tr><th scope="row">Mouse</th><td>Look and aim. Left click fires, right click aims, the wheel zooms</td></tr>
+    <tr><th scope="row"><kbd>K</kbd> <kbd>L</kbd></th><td>Lock on, fire</td></tr>
+    <tr><th scope="row"><kbd>Space</kbd> in a car</th><td>Handbrake: hold the throttle to drift</td></tr>
+    <tr><th scope="row"><kbd>E</kbd> <kbd>Z</kbd></th><td>Weapons, smash</td></tr>
+    <tr><th scope="row"><kbd>O</kbd> <kbd>R</kbd></th><td>Next weapon, reload</td></tr>
+    <tr><th scope="row"><kbd>P</kbd> <kbd>M</kbd> <kbd>T</kbd></th><td>Phone, map, day or night</td></tr>
+    <tr><th scope="row">Gamepad</th><td>Plug it in. The menu shows its buttons</td></tr>
+  </table>
+</section>
+<div id="adslot"></div>
+</main>
+
+<footer>
+  <p><span data-name>Last City</span> is a free game paid for by ads.</p>
+  <p><a href="privacy.html">Privacy</a> <a href="credits.html">Credits</a> <a id="mailto" hidden>Contact</a></p>
+</footer>
+
+<dialog id="door" aria-labelledby="dh">
+  <form method="dialog"><button class="shut" aria-label="Close">Close</button></form>
+  <h2 id="dh">Create your account</h2>
+  <form id="sign" novalidate>
+    <label id="lname">Player name<input name="name" autocomplete="nickname" maxlength="24"></label>
+    <label>Email<input name="mail" type="email" autocomplete="email" required></label>
+    <label>Password<input name="pass" type="password" autocomplete="new-password" minlength="6" required></label>
+    <p id="err" role="alert"></p>
+    <button class="exit" id="go">Create account</button>
+  </form>
+  <p class="swap"><button type="button" class="plain" id="swap">I already have an account</button> <button type="button" class="plain" id="lost" hidden>Forgot password</button></p>
+</dialog>
+<script src="account.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
