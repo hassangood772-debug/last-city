@@ -35,7 +35,7 @@ const $ = id => document.getElementById(id);
 // name used by the engine -> file, transfer size, type
 const FILES = {
   'engine.wasm': { url: 'engine.wasm.gz', size: 9397427, type: 'application/wasm', gzip: true },
-  'game.pck': { url: ['game.pck', 'game2.pck'], size: 57034512, type: 'application/octet-stream' }
+  'game.pck': { url: ['game.pck', 'game2.pck'], size: 60721976, type: 'application/octet-stream' }
 };
 const BIG = 'https://raw.githubusercontent.com/hassangood772-debug/last-city/site/play/';
 const total = Object.values(FILES).reduce((a, f) => a + f.size, 0);
@@ -82,7 +82,7 @@ else {
   gl.getExtension('WEBGL_lose_context')?.loseContext();
   const engine = new Engine({
     args: [], canvas: $('canvas'), canvasResizePolicy: 2, executable: 'engine', mainPack: 'game.pck',
-    fileSizes: { 'engine.wasm': 37695054, 'game.pck': 57034512 }, focusCanvas: true, experimentalVK: true, gdextensionLibs: [],
+    fileSizes: { 'engine.wasm': 37695054, 'game.pck': 60721976 }, focusCanvas: true, experimentalVK: true, gdextensionLibs: [],
     onPrint: (...a) => { console.log(...a); }, onPrintError: (...a) => console.error(...a)
   });
   Promise.all(Object.values(FILES).map(f => f.data = f.data || get(f)))

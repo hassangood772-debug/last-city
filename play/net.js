@@ -46,6 +46,7 @@
   window.indusSend = (f, c, topic, json) => {
     if (f === 'join') { if (!ears[c]) { ears[c] = {}; listen(c); } }
     else if (f === 'leave') { ears[c] && ears[c].es && ears[c].es.close(); delete ears[c]; }
+    else if (f === 'del') (out[c] = out[c] || {})[`${topic}/${window.indusMe}`] = null;
     else {
       let slot = topic;
       if ('vcdk'.includes(topic)) slot += '~' + (turn[topic] = ((turn[topic] || 0) + 1) % 4);
@@ -57,10 +58,20 @@
     if (!up || busy > 2) return;
     for (const c of Object.keys(out)) {
       const v = out[c]; delete out[c]; busy++;
-      try { await fetch(`${base()}/ch/${c}.json?print=silent&auth=${await A.token()}`, { method: 'PATCH', body: JSON.stringify(v) }); } catch {}
+      try { await fetch(`${base()}/ch/${c}.json?print=silent&auth=${await A.token()}`, { method: 'PATCH', body: JSON.stringify(v), signal: AbortSignal.timeout(5000) }); } catch { if (ears[c]) out[c] = { ...v, ...(out[c] || {}) }; }
       busy--;
     }
   }, 70);
+  // invitations are fetched as well, so they come in time even when the open line has died unnoticed
+  setInterval(async () => {
+    if (!up || !window.indusMe) return;
+    try {
+      const c = 'id-' + window.indusMe.toLowerCase();
+      const r = await fetch(`${base()}/ch/${c}/call.json?auth=${await A.token()}`, { signal: AbortSignal.timeout(4000) });
+      const d = r.ok && await r.json();
+      if (d) take(c, 'call', d);
+    } catch {}
+  }, 3000);
 
   // rewarded ads through Google's Ad Placement API, only when an AdSense account is set
   if (S.adsense) {

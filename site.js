@@ -98,10 +98,40 @@ function step() {
   show(el('h3', { textContent: kind === 'pc' ? 'Your PC' : 'Your phone or tablet' }), el('p', { textContent: Object.keys(g).length ? 'We filled in what the browser could tell. Check it, and choose the rest.' : 'Choose what fits best.' }), f);
   desk.querySelector('select').focus({ preventScroll: true });
 }
+// GitHub takes no file above 100 MB, so the big ones lie there in parts: fetch them all, hand over one file
+let joining = false;
+async function joined(parts, k) {
+  if (joining) return;
+  joining = true;
+  const word = k.textContent, name = parts[0].split('/').pop().replace(/\.\d+$/, '');
+  try {
+    const all = [];
+    let got = 0;
+    for (const u of parts) {
+      const r = await fetch(u);
+      if (!r.ok) throw new Error(u + ' ' + r.status);
+            const full = SIZE[k.dataset.b] ? SIZE[k.dataset.b] * 1e6 : 0, rd = r.body.getReader(), bits = [];
+      for (let n = 0; ;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        bits.push(value); got += value.length;
+        if (++n % 20 === 0) k.textContent = full ? Math.min(99, Math.round(got / full * 100)) + ' %' : Math.round(got / 1e6) + ' MB';
+      }
+      all.push(new Blob(bits));
+    }
+    const a = el('a', { href: URL.createObjectURL(new Blob(all, { type: 'application/octet-stream' })), download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+    k.textContent = 'Saved';
+    setTimeout(() => { k.textContent = word; }, 6000);
+  } catch (e) { console.warn(e); k.textContent = 'Try again'; }
+  joining = false;
+}
 // a link to the file, or, where the page carries the file itself (config.js: grab), a button that puts it together
 function fetchKey(b, url, cls) {
   const word = b === 'play' ? 'Play now' : 'Download';
   if (b !== 'play' && S.grab) { const k = el('button', { className: cls, type: 'button', textContent: word }); k.onclick = () => S.grab(b, k); return k; }
+  if (Array.isArray(url)) { const k = el('button', { className: cls, type: 'button', textContent: word }); k.dataset.b = b; k.onclick = () => joined(url, k); return k; }
   return url ? el('a', { className: cls, href: url, textContent: word }) : el('button', { className: cls, type: 'button', disabled: true, textContent: 'Coming soon' });
 }
 const WHO = { high: ['Windows, High', 'Gaming PC: GTX 1060 or better, 16 GB'], medium: ['Windows, Medium', 'Normal PC: Core i5, Ryzen 3, Iris Xe'], classic: ['Windows, Classic', 'Small laptop: Core m3, Celeron, Intel HD graphics. The smoothest'], low: ['Windows, Light', 'Laptop: Core i3 or m3, Intel HD or UHD graphics'], linux: ['Linux', 'Any 64-bit desktop'], android: ['Android', '6 GB of memory or more'], androidLite: ['Android, Light', '4 GB of memory'], androidClassic: ['Android, Classic', '3 or 4 GB of memory, or an older phone. The smoothest'], play: ['Browser', 'iPhone, iPad, Mac, or nothing to install'] };
