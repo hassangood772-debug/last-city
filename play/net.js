@@ -75,20 +75,44 @@
 
   // rewarded ads through Google's Ad Placement API, only when an AdSense account is set
   if (S.adsense) {
-    const s = document.createElement('script');
+        const s = document.createElement('script');
     s.async = true; s.crossOrigin = 'anonymous'; s.dataset.adFrequencyHint = '30s';
+    if (S.adsTest) s.dataset.adbreakTest = 'on';
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.adsense;
+    let scriptErr = false, activeEnd = null;
+    s.onerror = () => { scriptErr = true; if (activeEnd) activeEnd(false); };
     document.head.append(s);
     window.adsbygoogle = window.adsbygoogle || [];
     const push = o => window.adsbygoogle.push(o);
     push({ preloadAdBreaks: 'on', sound: 'on' });
     window.indusAd = name => {
-      let done = false;
-      const end = ok => { if (!done) { done = true; window.indusAdDone && window.indusAdDone(ok ? '1' : '0'); } };
-      push({ type: 'reward', name, beforeAd() {}, afterAd() {}, beforeReward(show) { show(); }, adDismissed() { end(false); }, adViewed() { end(true); }, adBreakDone() { end(false); } });
-      setTimeout(() => end(false), 90000);
+      let done = false, currentEnd = null;
+      const end = ok => {
+        if (!done) {
+          done = true;
+          if (activeEnd === end) activeEnd = null;
+          window.indusAdDone && window.indusAdDone(ok ? '1' : '0');
+        }
+      };
+      activeEnd = end;
+      if (scriptErr) { setTimeout(() => end(false), 0); return true; }
+      const t = setTimeout(() => { if (!currentEnd) end(false); }, 12000);
+      push({
+        type: 'reward',
+        name,
+        beforeAd() {
+          clearTimeout(t);
+          try { document.exitPointerLock(); } catch {}
+        },
+        afterAd() {},
+        beforeReward(show) { show(); },
+        adDismissed() { currentEnd = true; end(false); },
+        adViewed() { currentEnd = true; end(true); },
+        adBreakDone() { currentEnd = true; end(false); }
+      });
       return true;
     };
+    
   }
   // the $5 pass: a code belongs to the first account that enters it
   window.indusPass = async code => {

@@ -42,6 +42,60 @@ const total = Object.values(FILES).reduce((a, f) => a + f.size, 0);
 let got = 0;
 const fail = t => { $('msg').textContent = t; $('track').style.display = 'none'; };
 
+const withBoards = buf => {
+  try {
+    if (!window.SITE || !window.SITE.billboards || window.SITE.billboards.length === 0) return buf;
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x43504447) return buf;
+    const base = Number(dv.getBigUint64(24, true));
+    const dir = Number(dv.getBigUint64(32, true));
+    const count = dv.getUint32(dir, true);
+    let p = dir + 4;
+    let targetEntry = null;
+    const entries = [];
+    for (let i = 0; i < count; i++) {
+      const len = dv.getUint32(p, true); p += 4;
+      let name = '';
+      for (let j = 0; j < len; j++) {
+        const c = dv.getUint8(p + j);
+        if (c !== 0) name += String.fromCharCode(c);
+      }
+      p += len;
+      const offPos = p;
+      const offset = dv.getBigUint64(p, true); p += 8;
+      const sizePos = p;
+      const size = dv.getBigUint64(p, true); p += 8;
+      const md5 = new Uint8Array(buf, p, 16); p += 16;
+      const flags = dv.getUint32(p, true); p += 4;
+      entries.push({ len, name: name.replace(/\0/g, ''), offset: Number(offset), size: Number(size), offPos, sizePos });
+      if (name.includes('online.json')) {
+        targetEntry = entries[entries.length - 1];
+      }
+    }
+    if (!targetEntry) return buf;
+    const dec = new TextDecoder();
+    const jsonStr = dec.decode(new Uint8Array(buf, base + targetEntry.offset, targetEntry.size));
+    const jsonObj = JSON.parse(jsonStr);
+    jsonObj.billboards = window.SITE.billboards;
+    const enc = new TextEncoder();
+    const newJsonBytes = enc.encode(JSON.stringify(jsonObj));
+    const oldBytes = new Uint8Array(buf);
+    const addedLen = newJsonBytes.length;
+    const newBuf = new ArrayBuffer(oldBytes.byteLength + addedLen);
+    const newBytes = new Uint8Array(newBuf);
+    newBytes.set(oldBytes);
+    const newOffset = oldBytes.byteLength - base;
+    newBytes.set(newJsonBytes, oldBytes.byteLength);
+    const newDv = new DataView(newBuf);
+    newDv.setBigUint64(targetEntry.offPos, BigInt(newOffset), true);
+    newDv.setBigUint64(targetEntry.sizePos, BigInt(addedLen), true);
+    return newBuf;
+  } catch (e) {
+    console.error(e);
+    return buf;
+  }
+};
+
 async function get(f) {
   const parts = [];
   for (const url of [f.url].flat()) {
@@ -63,7 +117,8 @@ async function get(f) {
   const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
   // some hosts unpack .gz on the way, so look at the bytes instead of trusting the name
   const packed = f.gzip && head[0] === 0x1f && head[1] === 0x8b;
-  return packed ? new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : blob.arrayBuffer();
+  const ab = packed ? await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : await blob.arrayBuffer();
+  return f.url.includes('game.pck') ? withBoards(ab) : ab;
 }
 const fetch0 = window.fetch.bind(window);
 window.fetch = (u, o) => {

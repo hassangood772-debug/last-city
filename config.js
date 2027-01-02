@@ -21,5 +21,9 @@ window.SITE = {
   sizes: { high: 140, medium: 140, low: 98, linux: 130, android: 94, androidLite: 120, classic: 63, androidClassic: 81 },
   // Google AdSense, once the account is approved: 'ca-pub-0000000000000000'
   adsense: '',
+      // true: Google test ads
+  adsTest: false,
+  // in-game billboards, up to 12 sponsors, { image: 'https://...' }, 1024x512 JPG or PNG under 2 MB.
+  billboards: [],
   contact: ''
 };
