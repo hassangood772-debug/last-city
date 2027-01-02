@@ -1,0 +1,10 @@
+{
+ "selftest": {
+  "build": 2,
+  "url": "https://raw.githubusercontent.com/hassangood772-debug/last-city/updates/selftest-2.pck",
+  "size": 372,
+  "sha256": "40152e0b37d95beb8926d55b7749e02e683b246efa0ceeb791cc9caf4cb820ad",
+  "sig": "gpzvH85kHLHDPmuWhnJP2OHzChcnNWdT84Mrbq8UzWRD9+Fd/CuWfW6buKeQvRn46gmxA9Mb3Bb6tThNJY3JQYXeD0keMHT2TJI0B1e99ikPvECPOg2DDzFwq1XQpSgjnE0THmVDMs0dpV+fLw0mxkaefK6+q2Xzzcp4pFmyQZ2osowFDVuuEkLmzBHySVYE269/FeHZxuT5V1X17iEoBKhG1sOxspl6DBjpod7qPJptW8ozMRg0OQhfP6oh21Fun64ggNEFONo3I+JUBGO8SBF5fkg/WpXL5G/JRqGkhLkTa72vP+AgCW17oOhmV2Iy2Y6gn1i1PoW0AgakNc2z5RN+6MWh6BWPIrsI292kX6MGdjuKXRKzefnaANX/Cvq73E1N9E5f5kQ8vphzNpz7OwxeMSiZMbe1eCKwIAU02Ex3EIJIwWrjpf0/noTYjVFLQBrehKLxx3LPzUkhXXWJmsUnKnmrYBR3ttb5FkLjOrroYsi64JFjJLBFWDlKrUYD",
+  "notes": "test"
+ }
+}
