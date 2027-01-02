@@ -196,8 +196,5 @@ async function entered(u) {
 }
 A.onUser(entered);
 
-if (S.adsense) {
-  document.head.append(el('script', { async: true, crossOrigin: 'anonymous', src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.adsense }));
-}
 window.LC = { choose, PC, MO };
 }

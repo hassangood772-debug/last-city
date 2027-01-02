@@ -74,7 +74,7 @@
   }, 3000);
 
   // rewarded ads through Google's Ad Placement API, only when an AdSense account is set
-  if (S.adsense) {
+  if (S.adsense && S.gameAds) {
         const s = document.createElement('script');
     s.async = true; s.crossOrigin = 'anonymous'; s.dataset.adFrequencyHint = '30s';
     if (S.adsTest) s.dataset.adbreakTest = 'on';

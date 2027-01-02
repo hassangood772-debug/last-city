@@ -18,10 +18,12 @@ window.SITE = {
     play: 'play/'
   },
   // in megabytes, shown in the list
-  sizes: { high: 140, medium: 140, low: 98, linux: 130, android: 94, androidLite: 120, classic: 63, androidClassic: 81 },
-  // Google AdSense, once the account is approved: 'ca-pub-0000000000000000'
-  adsense: '',
-      // true: Google test ads
+  sizes: { high: 141, medium: 141, low: 99, linux: 131, android: 95, androidLite: 121, classic: 64, androidClassic: 82 },
+  // Google AdSense. The code itself stands in the head of index.html and guide.html
+  adsense: 'ca-pub-9015246651579049',
+  // ads inside the browser game: true only after Google has accepted the account for "H5 Games Ads"
+  gameAds: false,
+  // true: Google test ads
   adsTest: false,
   // in-game billboards, up to 12 sponsors, { image: 'https://...' }, 1024x512 JPG or PNG under 2 MB.
   billboards: [],
